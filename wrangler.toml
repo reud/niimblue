@@ -1,0 +1,11 @@
+name = "niimblue-reud-net"
+main = "cloudflare/worker.js"
+compatibility_date = "2024-12-01"
+
+routes = [
+  { pattern = "niimblue.reud.net/*", zone_name = "reud.net" }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"

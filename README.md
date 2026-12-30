@@ -170,3 +170,15 @@ VSCode (settings.json):
 ## Translations (click to contribute)
 
 [![translation](https://weblate.mmote.ru/widget/niimblue/web/multi-auto.svg)](https://weblate.mmote.ru/engage/niimblue/)
+
+## Self-hosted deployment (reud fork)
+
+This fork is deployed at https://niimblue.reud.net via Cloudflare Workers Static Assets (same Cloudflare account as other reud.net sites).
+
+```sh
+npm i
+npm run build
+python3 tools/deploy.py   # uploads dist/ + cloudflare/worker.js as Worker "niimblue-reud-net"
+```
+
+DNS (proxied AAAA 100::) and the Worker route `niimblue.reud.net/*` are configured in the reud.net Cloudflare zone.
